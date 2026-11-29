@@ -1,6 +1,6 @@
 from pathlib import Path
 import re, subprocess, json, os
-root=Path(r"C:\Users\RAMESH\Desktop\Projects\Nikhil 9000\DeepGait_Project")
+root=Path(__file__).resolve().parents[1]
 large=[]
 for f in root.rglob("*"):
     if f.is_file() and ".git" not in f.parts:

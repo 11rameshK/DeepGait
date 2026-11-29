@@ -4,7 +4,7 @@ from xml.etree.ElementTree import Element, SubElement, tostring
 from xml.dom import minidom
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT=Path(r"C:\Users\RAMESH\Desktop\Projects\Nikhil 9000\DeepGait_Project")
+ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"docs"/"diagrams"; OUT.mkdir(parents=True,exist_ok=True)
 W,H=1600,900
 try:

@@ -1,10 +1,10 @@
 from pathlib import Path
 import zipfile, json, re, os
-root=Path(r"C:\Users\RAMESH\Desktop\Projects\Nikhil 9000\DeepGait_Project")
+root=Path(__file__).resolve().parents[1]
 required=[
-"README.md","requirements.txt","configs/project.yaml",
-"src/deepgait_model.py","src/dataset.py","src/losses.py",
-"scripts/preprocess_casiab_64x44.py","scripts/validate_pkl_64x44.py","scripts/quick_verify_processed.py",
+"README.md","requirements.txt","configs/project.yaml","DATASET_SETUP.md","dataset_manifest.json","PROJECT_STATUS.md",
+"src/deepgait_model.py","src/dataset.py","src/losses.py","src/project_paths.py",
+"scripts/preprocess_casiab_64x44.py","scripts/check_dataset.py","scripts/portability_check.py","scripts/validate_pkl_64x44.py","scripts/quick_verify_processed.py",
 "scripts/test_model_shapes.py","scripts/smoke_train.py","scripts/train_gpu.py","scripts/evaluate_casiab.py","scripts/infer_query.py",
 "outputs/smoke_checkpoint.pt","outputs/smoke_history.json",
 "docs/System_Design_and_Methodology.md","docs/FINAL_VERIFICATION_REPORT.md",

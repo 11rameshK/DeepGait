@@ -1,5 +1,6 @@
 import os, sys, torch
-ROOT=r"C:\Users\RAMESH\Desktop\Projects\Nikhil 9000\DeepGait_Project"
+from pathlib import Path
+ROOT=str(Path(__file__).resolve().parents[1])
 sys.path.insert(0,os.path.join(ROOT,"src"))
 from deepgait_model import DeepGaitGGCN
 m=DeepGaitGGCN().eval()

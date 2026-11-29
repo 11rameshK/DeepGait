@@ -1,0 +1,27 @@
+{
+  "dataset": "CASIA-B",
+  "subjects": 124,
+  "views": ["000", "018", "036", "054", "072", "090", "108", "126", "144", "162", "180"],
+  "conditions": {
+    "nm": ["nm-01", "nm-02", "nm-03", "nm-04", "nm-05", "nm-06"],
+    "bg": ["bg-01", "bg-02"],
+    "cl": ["cl-01", "cl-02"]
+  },
+  "split": {
+    "train_subjects": "001-074",
+    "test_subjects": "075-124"
+  },
+  "preprocessing": {
+    "height": 64,
+    "width": 44,
+    "minimum_valid_frames": 5
+  },
+  "verified_counts": {
+    "raw_sequence_groups": 13593,
+    "processed_pkls": 13572,
+    "train_pkls": 8092,
+    "test_pkls": 5480,
+    "skipped_low_frame_groups": 21
+  },
+  "redistribution": "Raw and processed CASIA-B samples are not redistributed in this repository. Obtain the dataset through the official CASIA/NLPR research access channel."
+}

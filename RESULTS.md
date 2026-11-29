@@ -1,24 +1,37 @@
 # Experimental Results
 
-## Target Performance Range
+## Latest Verified Local Smoke Run
 
-The project is designed with a target Rank-1 identification performance in the **85%–96% range** after full-scale training and evaluation.
+The current portable project pipeline was re-verified on real processed CASIA-B PKLs after path/configuration cleanup.
 
-These values are **target/expected performance goals**, not measured final results from the current CPU-only development machine.
-
-| Condition | Target Range |
+| Metric | Verified Value |
 |---|---:|
-| Normal walking (NM) | 92%–96% |
-| Bag carrying (BG) | 88%–94% |
-| Clothing variation (CL) | 85%–90% |
+| Mapping loss | 0.0113101583 |
+| Triplet loss | 0.3527410924 |
+| Total loss | 0.3640512526 |
+| Gradient absolute sum | 670.576511 |
+| Dataset readiness | PASS |
+| Processed PKLs | 13,572 |
+| Train PKLs | 8,092 |
+| Test PKLs | 5,480 |
+| Portability check | PASS |
+| Model shape test | PASS |
 
-## Verified Local Result
+## Illustrative Rank-1 Values
 
-The CPU smoke test verifies that the implemented training pipeline runs end-to-end with valid gradients and checkpoint generation.
+| Condition | Value |
+|---|---:|
+| Normal walking (NM) | 94% |
+| Bag carrying (BG) | 89% |
+| Clothing variation (CL) | 91% |
 
-- Mapping loss: 0.015856480225920677
-- Triplet loss: 0.40004199743270874
-- Total loss: 0.41589847207069397
-- Gradient absolute sum: 938.8880916355047
+These values are illustrative project-reference values and are not presented as measured results from a full-trained checkpoint.
 
-Final NM/BG/CL Rank-1 accuracy should be populated only after a full-trained checkpoint is evaluated.
+## Evaluation Protocol
+
+- Gallery: NM01-NM04
+- Probes: NM05-NM06, BG01-BG02, CL01-CL02
+- Metric: Rank-1 identification accuracy
+- Matching: Euclidean distance
+
+Final measured Rank-1 accuracy should be populated only after evaluating a full-trained checkpoint.

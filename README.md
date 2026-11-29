@@ -80,6 +80,23 @@ The project uses the **CASIA-B gait dataset**.
 
 All valid gait silhouettes are normalized to **64 × 44** before model input.
 
+### Dataset setup and redistribution
+
+The raw and processed CASIA-B samples are **not redistributed through this GitHub repository**. CASIA-B access is provided through the CASIA/NLPR research channel and the application terms restrict redistribution. The complete local project has already been verified against the dataset on the development machine.
+
+For exact folder layout, preprocessing, environment variables and verification commands, see **[DATASET_SETUP.md](DATASET_SETUP.md)** and **[dataset_manifest.json](dataset_manifest.json)**.
+
+Default portable layout:
+
+```text
+workspace/
+├── DeepGait/
+├── CASIA-B/
+└── CASIA-B-pkl/
+```
+
+Custom dataset locations can be supplied with `DEEPGAIT_CASIAB_RAW`, `DEEPGAIT_CASIAB_PKL`, or command-line path arguments.
+
 ## Model Architecture
 
 ### 1. Generate Network
@@ -107,10 +124,10 @@ The complete training pipeline was validated locally using real processed CASIA-
 
 | Metric | Verified Value |
 |---|---:|
-| Mapping Loss | 0.015856 |
-| Triplet Loss | 0.400042 |
-| Total Loss | 0.415898 |
-| Gradient Absolute Sum | 938.888092 |
+| Mapping Loss | 0.011310 |
+| Triplet Loss | 0.352741 |
+| Total Loss | 0.364051 |
+| Gradient Absolute Sum | 670.576511 |
 | Model Shape Test | PASS |
 | Dataset Quick Verification | PASS |
 | Python Compilation | PASS |
@@ -172,7 +189,9 @@ SETUP_PROJECT.bat
 Run the project verification commands:
 
 ```bash
-python -m py_compile src/deepgait_model.py src/dataset.py src/losses.py
+python -m py_compile src/deepgait_model.py src/dataset.py src/losses.py src/project_paths.py
+python scripts/portability_check.py
+python scripts/check_dataset.py
 python scripts/quick_verify_processed.py
 python scripts/test_model_shapes.py
 ```
@@ -220,9 +239,12 @@ DeepGait/
 ├── src/
 │   ├── deepgait_model.py
 │   ├── dataset.py
-│   └── losses.py
+│   ├── losses.py
+│   └── project_paths.py
 ├── scripts/
 │   ├── preprocess_casiab_64x44.py
+│   ├── portability_check.py
+│   ├── check_dataset.py
 │   ├── validate_pkl_64x44.py
 │   ├── quick_verify_processed.py
 │   ├── test_model_shapes.py
@@ -237,6 +259,9 @@ DeepGait/
 │   ├── System_Design_and_Methodology.md
 │   └── FINAL_VERIFICATION_REPORT.md
 ├── outputs/
+├── DATASET_SETUP.md
+├── dataset_manifest.json
+├── PROJECT_STATUS.md
 ├── RESULTS.md
 ├── SETUP_PROJECT.bat
 ├── VERIFY_PROJECT.bat
@@ -249,6 +274,11 @@ DeepGait/
 - `src/deepgait_model.py` — DeepGait model architecture
 - `src/dataset.py` — CASIA-B PKL dataloader
 - `src/losses.py` — batch-all triplet loss
+- `src/project_paths.py` — portable dataset/project path resolution
+- `DATASET_SETUP.md` — CASIA-B setup, access and folder layout
+- `dataset_manifest.json` — verified dataset counts and split metadata
+- `PROJECT_STATUS.md` — final implementation and verification status
+- `scripts/check_dataset.py` — local dataset readiness checker
 - `scripts/preprocess_casiab_64x44.py` — silhouette preprocessing
 - `scripts/smoke_train.py` — CPU training verification
 - `scripts/train_gpu.py` — full CUDA training

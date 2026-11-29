@@ -1,4 +1,9 @@
 @echo off
-set ROOT=C:\Users\RAMESH\Desktop\Projects\Nikhil 9000
-cd /d "%ROOT%\OpenGait-master"
-python datasets\pretreatment.py -i "%ROOT%\CASIA-B" -o "%ROOT%\CASIA-B-pkl" -n 8 -r 64 -d CASIAB
+setlocal
+set "PROJECT=%~dp0.."
+set "RAW=%PROJECT%\..\CASIA-B"
+set "OUT=%PROJECT%\..\CASIA-B-pkl"
+echo Raw: %RAW%
+echo Output: %OUT%
+python "%PROJECT%\scripts\preprocess_casiab_64x44.py" -i "%RAW%" -o "%OUT%" -n 6
+endlocal
